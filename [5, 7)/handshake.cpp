@@ -1,13 +1,27 @@
 #include <bits/stdc++.h>
-using namespace std;
 
+struct Message {
+  int src, dst;
+  std::string payload;
+};
+
+void net_send(Message message) {
+
+}
+std::optional<Message> net_recv() {
+  // trivial impl for local compilation
+  return std::nullopt;
+}
+
+
+using namespace std;
 /*
 * Context:
 * Our goal is to eventually get agreed state that client/server are connected
 * That means managing the state for a particular message
 *
 * Note that src and dest here depend on if client -> server, or server -> client
-* struct Message { src, dest, payload = {"SYN", "ACK", "SYN-ACK"}}
+* struct Message { src, dest, payload = {"SYN", "SYN-ACK", "ACK"}}
 *
 * void net_send(message)
 * optional<message> net_recv
@@ -18,18 +32,6 @@ using namespace std;
 * Note that client considers itself connected on step 3, while server considers itself connected on step 4. There can be a mismatch!
 */
 
-// struct Message {
-//   int src, dst;
-//   string payload;
-// };
-//
-// void net_send(Message message) {
-//
-// }
-// optional<Message> net_recv() {
-//   // trivial impl for local compilation
-//   return nullopt;
-// }
 
 struct Client {
   int id, server_id;
@@ -71,9 +73,9 @@ struct Client {
   }
 };
 
-struct Server {
+struct Receiver {
   int id;
-  Server(int id) : id(id) {}
+  Receiver(int id) : id(id) {}
   // What we've received from the client.
   enum class ClientState {
     SYN,
